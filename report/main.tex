@@ -1,0 +1,82 @@
+%% ICML 2027 template. Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%% Framework only: every section file holds a heading and a one-line role, no text yet.
+%% Convention: negative results, the exploration process, defensive statements and details
+%% go in the appendix; the main body states only what we do and what it achieves.
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Blind review. Switch to [preprint] or [accepted] when appropriate.
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Drafting notes; replace with [disable,...] for submission.
+\usepackage[textsize=tiny]{todonotes}
+
+\graphicspath{{figures/}}
+
+\icmltitlerunning{Working Title}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Working Title}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+
+  \icmlkeywords{LLM serving, agents, KV cache, prefix caching, context management}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+% Role: problem, approach, headline result in one paragraph.
+\end{abstract}
+
+% ---- Main body ----
+\input{sections/intro}
+\input{sections/background}
+\input{sections/design}
+\input{sections/implementation}
+\input{sections/evaluation}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliography{refs}
+\bibliographystyle{icml2027}
+
+% ---- Appendix ----
+\newpage
+\appendix
+\onecolumn
+\input{sections/appendix}
+
+\end{document}
